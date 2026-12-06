@@ -279,24 +279,80 @@ export function GISLayerPanel({
                 />
               </div>
 
-              {/* Slope Analysis */}
-              <div className="flex items-center justify-between p-1.5 rounded-lg hover:bg-slate-800/30">
-                <div>
-                  <div className="font-medium text-[11px]">Slope & Aspect Analysis</div>
-                  <div className="text-[9px] text-slate-400">0–2° Flat to &gt;30° Steep Tiers</div>
+              {/* Slope (10m resolution) Terrain Steepness */}
+              <div className="space-y-1.5 bg-slate-950/50 p-2 rounded-lg border border-slate-800/50">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="w-3.5 h-3.5 rounded border border-orange-500/50 shrink-0"
+                      style={{
+                        background:
+                          'linear-gradient(135deg, #1a0406 0%, #b91c1c 40%, #f97316 70%, #fef08a 100%)',
+                      }}
+                    />
+                    <div>
+                      <div className="font-medium text-[11px]">Slope (10m resolution)</div>
+                      <div className="text-[9px] text-slate-400">Terrain steepness at 10m resolution</div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => {
+                      const next = !layers.slopeAnalysis;
+                      onUpdateLayer('slopeAnalysis', next);
+                      onUpdateSlope({ enabled: next });
+                    }}
+                    className={`p-1 rounded transition ${
+                      layers.slopeAnalysis ? 'text-orange-400 bg-orange-950/60' : 'text-slate-500 hover:text-slate-300'
+                    }`}
+                  >
+                    {layers.slopeAnalysis ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                  </button>
                 </div>
-                <button
-                  onClick={() => {
-                    const next = !layers.slopeAnalysis;
-                    onUpdateLayer('slopeAnalysis', next);
-                    onUpdateSlope({ enabled: next });
-                  }}
-                  className={`p-1 rounded transition ${
-                    layers.slopeAnalysis ? 'text-amber-400 bg-amber-950/60' : 'text-slate-500 hover:text-slate-300'
-                  }`}
-                >
-                  {layers.slopeAnalysis ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                </button>
+
+                {/* Aspect (10m resolution) Terrain Facing Direction */}
+                <div className="flex items-center justify-between pt-1.5 border-t border-slate-800/60">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="w-3.5 h-3.5 rounded-full border border-fuchsia-500/50 shrink-0"
+                      style={{
+                        background:
+                          'conic-gradient(from 0deg, #2563eb, #6d28d9, #db2777, #ea580c, #f97316, #facc15, #a3e635, #10b981, #2563eb)',
+                      }}
+                    />
+                    <div>
+                      <div className="font-medium text-[11px]">Aspect (10m resolution)</div>
+                      <div className="text-[9px] text-slate-400">Terrain facing direction at 10m resolution</div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => onUpdateLayer('aspectAnalysis', !layers.aspectAnalysis)}
+                    className={`p-1 rounded transition ${
+                      layers.aspectAnalysis ? 'text-fuchsia-400 bg-fuchsia-950/60' : 'text-slate-500 hover:text-slate-300'
+                    }`}
+                  >
+                    {layers.aspectAnalysis ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                  </button>
+                </div>
+
+                {(layers.slopeAnalysis || layers.aspectAnalysis) && (
+                  <div className="space-y-1 pt-1">
+                    <div className="flex justify-between text-[10px] text-slate-400">
+                      <span>Layer Opacity</span>
+                      <span className="text-orange-400 font-mono">
+                        {Math.round((slopeSettings.opacity ?? 0.85) * 100)}%
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0.2"
+                      max="1"
+                      step="0.05"
+                      value={slopeSettings.opacity ?? 0.85}
+                      onChange={(e) => onUpdateSlope({ opacity: parseFloat(e.target.value) })}
+                      className="w-full accent-orange-400 h-1 bg-slate-800 rounded cursor-pointer"
+                    />
+                  </div>
+                )}
               </div>
             </div>
           )}

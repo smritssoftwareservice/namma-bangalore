@@ -6,6 +6,13 @@ import { haversineDistanceMeters, isHazardNearPolyline } from '../lib/routing/ro
 import { reportHazardSchema, updateHazardSchema } from '../lib/validation/schemas';
 import { floodGuardStore } from '../lib/db/store';
 import { getElevationAt, getSlopeAndAspect, inspectPointTerrain, generateContoursGeoJSON, generateElevationProfile, generateFilledContourBands } from '../lib/gis/dem-data';
+import {
+  computeHornSlopeDegrees,
+  computeHornSlopeAndAspect,
+  getSlopeHeatmapRGB,
+  getAspectCompassRGB,
+  getTileMetersPerPixel,
+} from '../lib/gis/slope-tile-renderer';
 import { runFloodSimulation } from '../lib/gis/simulation-service';
 import { generateBengaluruTIN } from '../lib/gis/tin-service';
 import { delineateCatchmentForOutlet } from '../lib/gis/catchment-service';
@@ -471,6 +478,59 @@ async function runTests() {
       assert.ok(wp.pitchDegrees <= 0 && wp.pitchDegrees >= -90);
       assert.ok(wp.durationSeconds > 0);
     }
+  });
+
+  await test('Slope 10m engine computes Horn terrain steepness and inferno colormap accurately', () => {
+    const mpp = getTileMetersPerPixel(14, 7598);
+    assert.ok(mpp > 7 && mpp < 12, `Expected ~9.3m/px at Bengaluru z14, got ${mpp}`);
+
+    // Flat plane should yield 0° slope and dark obsidian RGB
+    const flatGrid = new Float32Array(16).fill(900);
+    const flatSlope = computeHornSlopeDegrees(flatGrid, 4, 4, 1, 1, 10);
+    assert.strictEqual(flatSlope, 0);
+    const [r0, g0, b0] = getSlopeHeatmapRGB(0);
+    assert.ok(r0 < 30 && g0 < 15 && b0 < 15, `Expected dark obsidian for 0°, got ${r0},${g0},${b0}`);
+
+    // Steep East-facing scarp (rising 5m per 10m pixel => ~26.5°) yields bright amber/gold-white
+    const steepGrid = new Float32Array(16);
+    for (let y = 0; y < 4; y++) {
+      for (let x = 0; x < 4; x++) {
+        steepGrid[y * 4 + x] = 900 + x * 5;
+      }
+    }
+    const steepSlope = computeHornSlopeDegrees(steepGrid, 4, 4, 1, 1, 10);
+    assert.ok(steepSlope > 20 && steepSlope < 32, `Expected ~26.6° slope, got ${steepSlope}`);
+    const [rs, gs, bs] = getSlopeHeatmapRGB(steepSlope);
+    assert.ok(rs >= 250 && gs >= 230 && bs >= 140, `Expected luminous gold-white for steep slope, got ${rs},${gs},${bs}`);
+  });
+
+  await test('Aspect 10m engine computes cardinal facing directions (N/E/S/W) and compass color wheel accurately', () => {
+    // North-facing slope: peak to South (y increases southward, so elev rises with y)
+    const northFacing = new Float32Array(16);
+    for (let y = 0; y < 4; y++) {
+      for (let x = 0; x < 4; x++) northFacing[y * 4 + x] = 900 + y * 3;
+    }
+    const nRes = computeHornSlopeAndAspect(northFacing, 4, 4, 1, 1, 10);
+    assert.ok(nRes.aspectDeg < 1 || nRes.aspectDeg > 359, `Expected North ~0°, got ${nRes.aspectDeg}`);
+    const [rn, gn, bn] = getAspectCompassRGB(nRes.aspectDeg, 1.0);
+    assert.ok(bn > rn && bn > 200, `Expected Cobalt Blue for North aspect, got ${rn},${gn},${bn}`);
+
+    // South-facing slope: peak to North (elev decreases with y)
+    const southFacing = new Float32Array(16);
+    for (let y = 0; y < 4; y++) {
+      for (let x = 0; x < 4; x++) southFacing[y * 4 + x] = 920 - y * 3;
+    }
+    const sRes = computeHornSlopeAndAspect(southFacing, 4, 4, 1, 1, 10);
+    assert.ok(Math.abs(sRes.aspectDeg - 180) < 1, `Expected South ~180°, got ${sRes.aspectDeg}`);
+    const [rso, gso] = getAspectCompassRGB(sRes.aspectDeg, 1.0);
+    assert.ok(rso > 220 && gso > 80 && gso < 150, `Expected Orange for South aspect, got ${rso},${gso}`);
+
+    // Flat plane -> sentinel -1 aspect and neutral gray
+    const flatGrid = new Float32Array(16).fill(900);
+    const fRes = computeHornSlopeAndAspect(flatGrid, 4, 4, 1, 1, 10);
+    assert.strictEqual(fRes.aspectDeg, -1);
+    const [rf, gf, bf] = getAspectCompassRGB(fRes.aspectDeg);
+    assert.ok(Math.abs(rf - gf) < 15 && Math.abs(gf - bf) < 15 && rf > 140);
   });
 
   // Summary

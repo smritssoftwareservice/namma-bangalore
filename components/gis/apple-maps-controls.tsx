@@ -138,12 +138,35 @@ export function AppleMapsControls({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const displayModes: Array<{ id: CityMapDisplayMode; label: string; icon: string; category: string }> = [
+  const displayModes: Array<{
+    id: CityMapDisplayMode;
+    label: string;
+    subtitle?: string;
+    icon: string;
+    category: string;
+    swatchType?: 'slope' | 'aspect';
+  }> = [
     { id: 'photorealistic-3d', label: '3D Photorealistic', icon: '🏙️', category: 'City' },
     { id: 'night-3d', label: 'Night Skyline', icon: '🌃', category: 'City' },
     { id: 'hybrid', label: '3D Hybrid', icon: '🗺️', category: 'General' },
     { id: 'satellite', label: 'Satellite Imagery', icon: '🛰️', category: 'General' },
     { id: 'terrain', label: 'Topographic Contours', icon: '⛰️', category: 'Terrain' },
+    {
+      id: 'slope-10m',
+      label: 'Slope (10m resolution)',
+      subtitle: 'Terrain steepness at 10m resolution',
+      icon: '🔥',
+      category: 'Terrain',
+      swatchType: 'slope',
+    },
+    {
+      id: 'aspect-10m',
+      label: 'Aspect (10m resolution)',
+      subtitle: 'Terrain facing direction at 10m resolution',
+      icon: '🧭',
+      category: 'Terrain',
+      swatchType: 'aspect',
+    },
     { id: 'raised-relief', label: 'Raised-Relief 3D', icon: '🏔️', category: 'Terrain' },
     { id: 'gis-analysis', label: 'Catchment & TIN', icon: '📐', category: 'GIS' },
     { id: 'flood-simulation', label: 'Flood Inundation', icon: '🌊', category: 'Hazard' },
@@ -231,8 +254,8 @@ export function AppleMapsControls({
           </button>
 
           {isModeMenuOpen && (
-            <div className="absolute right-0 top-full mt-2 w-64 bg-slate-900/95 backdrop-blur-2xl border border-slate-700/80 rounded-2xl shadow-2xl p-1.5 z-50">
-              <div className="px-2 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+            <div className="absolute right-0 top-full mt-2 w-72 bg-slate-900/95 backdrop-blur-2xl border border-slate-700/80 rounded-2xl shadow-2xl p-1.5 z-50">
+              <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                 Select 3D Display Mode
               </div>
               <div className="space-y-0.5">
@@ -245,15 +268,54 @@ export function AppleMapsControls({
                     }}
                     className={`w-full text-left px-2.5 py-1.5 rounded-xl text-xs flex items-center justify-between transition ${
                       currentMode === mode.id
-                        ? 'bg-sky-500/20 text-sky-400 font-bold border border-sky-500/40'
+                        ? mode.swatchType === 'slope'
+                          ? 'bg-orange-500/20 text-amber-300 font-bold border border-orange-500/40'
+                          : mode.swatchType === 'aspect'
+                          ? 'bg-purple-500/20 text-fuchsia-300 font-bold border border-fuchsia-500/40'
+                          : 'bg-sky-500/20 text-sky-400 font-bold border border-sky-500/40'
                         : 'text-slate-300 hover:bg-slate-800 hover:text-white'
                     }`}
                   >
-                    <span className="flex items-center gap-2">
-                      <span>{mode.icon}</span>
-                      <span>{mode.label}</span>
+                    <span className="flex items-center gap-2 min-w-0">
+                      {mode.swatchType === 'slope' ? (
+                        <span
+                          className="w-4 h-4 rounded shrink-0 border border-orange-400/50 shadow-inner"
+                          style={{
+                            background:
+                              'linear-gradient(135deg, #1a0406 0%, #b91c1c 35%, #f97316 68%, #fef08a 100%)',
+                          }}
+                        />
+                      ) : mode.swatchType === 'aspect' ? (
+                        <span
+                          className="w-4 h-4 rounded-full shrink-0 border border-fuchsia-400/60 shadow-inner"
+                          style={{
+                            background:
+                              'conic-gradient(from 0deg, #2563eb, #6d28d9, #db2777, #ea580c, #f97316, #facc15, #a3e635, #10b981, #2563eb)',
+                          }}
+                        />
+                      ) : (
+                        <span className="shrink-0">{mode.icon}</span>
+                      )}
+                      <span className="min-w-0">
+                        <span className="block truncate">{mode.label}</span>
+                        {mode.subtitle && (
+                          <span className="block text-[10px] font-normal text-slate-400 truncate">
+                            {mode.subtitle}
+                          </span>
+                        )}
+                      </span>
                     </span>
-                    {currentMode === mode.id && <Check className="w-3.5 h-3.5 text-sky-400" />}
+                    {currentMode === mode.id && (
+                      <Check
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          mode.swatchType === 'slope'
+                            ? 'text-orange-400'
+                            : mode.swatchType === 'aspect'
+                            ? 'text-fuchsia-400'
+                            : 'text-sky-400'
+                        }`}
+                      />
+                    )}
                   </button>
                 ))}
               </div>
@@ -588,6 +650,60 @@ export function AppleMapsControls({
                 ))}
               </select>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Compact Floating Slope (10m resolution) Steepness Legend — shown ONLY in slope-10m mode */}
+      {currentMode === 'slope-10m' && !selectedBuilding && !selectedInfra && (
+        <div className="absolute bottom-4 left-4 z-40 w-64 bg-slate-950/90 backdrop-blur-xl border border-orange-500/35 rounded-2xl p-3 shadow-2xl text-xs pointer-events-auto">
+          <div className="font-bold text-white text-xs leading-tight">Slope (10m resolution)</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">
+            Terrain steepness at 10m resolution
+          </div>
+          <div
+            className="mt-2 h-2.5 w-full rounded-md border border-slate-700/80"
+            style={{
+              background:
+                'linear-gradient(90deg, #0c0305 0%, #4c090c 20%, #af160a 40%, #f25c05 62%, #fcb813 82%, #fef5a8 100%)',
+            }}
+          />
+          <div className="flex justify-between text-[9px] font-mono text-slate-400 mt-1">
+            <span>0° Flat</span>
+            <span>5° Gentle</span>
+            <span>12° Steep</span>
+            <span>20°+ Cliff</span>
+          </div>
+        </div>
+      )}
+
+      {/* Compact Floating Aspect (10m resolution) Compass Legend — shown ONLY in aspect-10m mode */}
+      {currentMode === 'aspect-10m' && !selectedBuilding && !selectedInfra && (
+        <div className="absolute bottom-4 left-4 z-40 w-72 bg-slate-950/90 backdrop-blur-xl border border-fuchsia-500/35 rounded-2xl p-3 shadow-2xl text-xs pointer-events-auto">
+          <div className="font-bold text-white text-xs leading-tight">Aspect (10m resolution)</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">
+            Terrain facing direction at 10m resolution
+          </div>
+          <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-[10px] font-mono">
+            {[
+              { lbl: 'N (0°)', color: '#2563eb' },
+              { lbl: 'NE (45°)', color: '#6d28d9' },
+              { lbl: 'E (90°)', color: '#db2777' },
+              { lbl: 'SE (135°)', color: '#ea580c' },
+              { lbl: 'S (180°)', color: '#f97316' },
+              { lbl: 'SW (225°)', color: '#facc15' },
+              { lbl: 'W (270°)', color: '#a3e635' },
+              { lbl: 'NW (315°)', color: '#10b981' },
+              { lbl: 'Flat', color: '#b0b6be' },
+            ].map((dir) => (
+              <div key={dir.lbl} className="flex items-center gap-1.5 text-slate-300">
+                <span
+                  className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/20"
+                  style={{ background: dir.color }}
+                />
+                <span>{dir.lbl}</span>
+              </div>
+            ))}
           </div>
         </div>
       )}

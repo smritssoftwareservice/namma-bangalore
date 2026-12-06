@@ -63,6 +63,8 @@ export default function MapPage() {
     roadConditions: true,
     incidents: true,
     contourLines5m: false,
+    slope10mOverlay: false,
+    aspect10mOverlay: false,
   });
 
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTERS);
@@ -322,6 +324,54 @@ export default function MapPage() {
           >
             <Mountain className="w-3.5 h-3.5 text-emerald-400" />
             <span>5m Contours {layers.contourLines5m ? '[ON]' : '[OFF]'}</span>
+          </button>
+
+          <button
+            onClick={() =>
+              setLayers((prev) => ({
+                ...prev,
+                slope10mOverlay: !prev.slope10mOverlay,
+              }))
+            }
+            className={`px-3 py-2 rounded-2xl border text-xs font-semibold shadow-xl flex items-center gap-1.5 transition ${
+              layers.slope10mOverlay || layers.baseMap === 'slope10m'
+                ? 'bg-orange-500/20 border-orange-500/60 text-orange-300 font-bold'
+                : 'bg-slate-900/90 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+            }`}
+            title="Terrain steepness at 10m resolution"
+          >
+            <span
+              className="w-3 h-3 rounded-sm border border-orange-400/60 shrink-0"
+              style={{
+                background:
+                  'linear-gradient(135deg, #1a0406 0%, #b91c1c 40%, #f97316 70%, #fef08a 100%)',
+              }}
+            />
+            <span>Slope 10m {layers.slope10mOverlay || layers.baseMap === 'slope10m' ? '[ON]' : '[OFF]'}</span>
+          </button>
+
+          <button
+            onClick={() =>
+              setLayers((prev) => ({
+                ...prev,
+                aspect10mOverlay: !prev.aspect10mOverlay,
+              }))
+            }
+            className={`px-3 py-2 rounded-2xl border text-xs font-semibold shadow-xl flex items-center gap-1.5 transition ${
+              layers.aspect10mOverlay || layers.baseMap === 'aspect10m'
+                ? 'bg-fuchsia-500/20 border-fuchsia-500/60 text-fuchsia-300 font-bold'
+                : 'bg-slate-900/90 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+            }`}
+            title="Terrain facing direction at 10m resolution"
+          >
+            <span
+              className="w-3 h-3 rounded-full border border-fuchsia-400/60 shrink-0"
+              style={{
+                background:
+                  'conic-gradient(from 0deg, #2563eb, #6d28d9, #db2777, #ea580c, #f97316, #facc15, #a3e635, #10b981, #2563eb)',
+              }}
+            />
+            <span>Aspect 10m {layers.aspect10mOverlay || layers.baseMap === 'aspect10m' ? '[ON]' : '[OFF]'}</span>
           </button>
         </div>
 

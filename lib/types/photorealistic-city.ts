@@ -5,12 +5,14 @@ export type CityMapDisplayMode =
   | 'satellite'          // 2. Pure Satellite / Aerial Imagery
   | 'hybrid'             // 3. Hybrid (Satellite + 3D Vector Infrastructure)
   | 'terrain'            // 4. Terrain Topographic & Contours
-  | 'photorealistic-3d'  // 5. Photorealistic 3D City (Apple Maps style)
-  | 'raised-relief'      // 6. 3D Raised-Relief Exaggerated Terrain
-  | 'gis-analysis'       // 7. Scientific GIS (Slope, Aspect, TIN, D8 Catchment)
-  | 'flood-simulation'   // 8. 3D Flood Deluge & Inundation Stage
-  | 'weather-intel'      // 9. Live Weather, Radar & Wind Vector Map
-  | 'night-3d';          // 10. Night-time 3D Illuminated City Skyline
+  | 'slope-10m'          // 5. Slope (10m resolution) Terrain Steepness Heatmap
+  | 'aspect-10m'         // 6. Aspect (10m resolution) Terrain Facing Direction
+  | 'photorealistic-3d'  // 7. Photorealistic 3D City (Apple Maps style)
+  | 'raised-relief'      // 8. 3D Raised-Relief Exaggerated Terrain
+  | 'gis-analysis'       // 9. Scientific GIS (Slope, Aspect, TIN, D8 Catchment)
+  | 'flood-simulation'   // 10. 3D Flood Deluge & Inundation Stage
+  | 'weather-intel'      // 11. Live Weather, Radar & Wind Vector Map
+  | 'night-3d';          // 12. Night-time 3D Illuminated City Skyline
 
 export type RenderingQualityProfile = 'LOW' | 'MEDIUM' | 'HIGH' | 'ULTRA';
 

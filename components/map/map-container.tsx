@@ -14,6 +14,34 @@ import { getRiskColor } from './hazard-icons';
 import { haversineDistanceMeters } from '@/lib/routing/routing-service';
 import { DroneHudOverlay } from './drone-hud-overlay';
 import { generateContoursGeoJSON } from '@/lib/gis/dem-data';
+import { renderTerrainAnalysisTilePngBuffer, TerrainRasterMode } from '@/lib/gis/slope-tile-renderer';
+
+let terrainProtocolsRegistered = false;
+function ensureSlopeProtocol() {
+  if (typeof window === 'undefined' || terrainProtocolsRegistered) return;
+  terrainProtocolsRegistered = true;
+
+  const registerProtocol = (scheme: string, mode: TerrainRasterMode) => {
+    maplibregl.addProtocol(scheme, async (params, abortController) => {
+      const clean = params.url.replace(new RegExp(`^${scheme}:\\/\\/`), '');
+      const [zStr, xStr, yStr] = clean.split('/');
+      const z = parseInt(zStr, 10) || 12;
+      const x = parseInt(xStr, 10) || 0;
+      const y = parseInt(yStr, 10) || 0;
+      const data = await renderTerrainAnalysisTilePngBuffer(
+        mode,
+        z,
+        x,
+        y,
+        abortController.signal
+      );
+      return { data };
+    });
+  };
+
+  registerProtocol('slope10m', 'slope');
+  registerProtocol('aspect10m', 'aspect');
+}
 
 interface MapContainerProps {
   hazards: Hazard[];
@@ -113,10 +141,60 @@ const DRONE_HYBRID_STYLE: any = {
   ],
 };
 
+function createTerrainRasterStyle(scheme: 'slope10m' | 'aspect10m', attribution: string): any {
+  return {
+    version: 8,
+    sources: {
+      [`${scheme}-tiles`]: {
+        type: 'raster',
+        tiles: [`${scheme}://{z}/{x}/{y}`],
+        tileSize: 256,
+        maxzoom: 19,
+        attribution,
+      },
+      'esri-labels': {
+        type: 'raster',
+        tiles: [
+          'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+        ],
+        tileSize: 256,
+        maxzoom: 19,
+      },
+    },
+    layers: [
+      {
+        id: `${scheme}-base-layer`,
+        type: 'raster',
+        source: `${scheme}-tiles`,
+        minzoom: 0,
+        maxzoom: 20,
+      },
+      {
+        id: 'esri-labels-layer',
+        type: 'raster',
+        source: 'esri-labels',
+        minzoom: 0,
+        maxzoom: 20,
+        paint: {
+          'raster-opacity': 0.78,
+        },
+      },
+    ],
+  };
+}
+
 const BASE_MAP_STYLES: Record<BaseMapStyle, any> = {
   drone: DRONE_ORTHO_STYLE,
   satellite: DRONE_HYBRID_STYLE,
   contour5m: DRONE_ORTHO_STYLE,
+  slope10m: createTerrainRasterStyle(
+    'slope10m',
+    'Terrain Steepness (10m Resolution) • SRTM / Copernicus / USGS DEM'
+  ),
+  aspect10m: createTerrainRasterStyle(
+    'aspect10m',
+    'Terrain Facing Direction (10m Resolution) • SRTM / Copernicus / USGS DEM'
+  ),
   dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
   default: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
   terrain: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
@@ -218,6 +296,7 @@ export function MapContainer({
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
+    ensureSlopeProtocol();
     const baseStyle = BASE_MAP_STYLES[layers.baseMap] || BASE_MAP_STYLES.drone;
 
     const map = new maplibregl.Map({
@@ -540,6 +619,40 @@ export function MapContainer({
         layers.floodRisk ? 'visible' : 'none'
       );
     }
+
+    // 1a. Slope & Aspect (10m resolution) Real-DEM Overlays
+    const syncRasterOverlay = (scheme: 'slope10m' | 'aspect10m', visible: boolean) => {
+      const sourceId = `${scheme}-overlay-source`;
+      const layerId = `${scheme}-overlay-layer`;
+      if (!map.getSource(sourceId)) {
+        map.addSource(sourceId, {
+          type: 'raster',
+          tiles: [`${scheme}://{z}/{x}/{y}`],
+          tileSize: 256,
+          maxzoom: 19,
+        });
+        map.addLayer(
+          {
+            id: layerId,
+            type: 'raster',
+            source: sourceId,
+            paint: {
+              'raster-opacity': 0.85,
+            },
+          },
+          map.getLayer('flood-zones-fill') ? 'flood-zones-fill' : undefined
+        );
+      }
+      if (map.getLayer(layerId)) {
+        map.setLayoutProperty(layerId, 'visibility', visible ? 'visible' : 'none');
+      }
+    };
+
+    syncRasterOverlay('slope10m', Boolean(layers.slope10mOverlay && layers.baseMap !== 'slope10m'));
+    syncRasterOverlay(
+      'aspect10m',
+      Boolean(layers.aspect10mOverlay && layers.baseMap !== 'aspect10m')
+    );
 
     // 1b. 5-Meter Topographic Contours (Razor-sharp DEM isolines every 5m)
     const showContours =

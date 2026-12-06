@@ -352,111 +352,166 @@ export default function ThreeDGISPlatformPage() {
     });
   }, []);
 
-  // 10 Map Display Modes Switching Engine
+  // Clean Mode Reset Template — guarantees zero leftover colored polygons/boxes when switching modes
+  const getCleanLayersBase = (): MasterGISLayers => ({
+    terrain3D: true,
+    elevationDem: true,
+    contourLines: false,
+    filledContours: false,
+    tinMesh: false,
+    slopeAnalysis: false,
+    aspectAnalysis: false,
+    hillshade: true,
+    rainfall: false,
+    temperature: false,
+    humidity: false,
+    windSpeed: false,
+    windDirection: false,
+    cloudCover: false,
+    weatherRadar: false,
+    floodRiskZones: false,
+    floodExtent: false,
+    waterlogging: false,
+    floodedStructures: false,
+    floodAffectedRoads: false,
+    floodDepth: false,
+    historicalFloods: false,
+    floodSimulation: false,
+    lakes: false,
+    rivers: false,
+    stormwaterDrains: false,
+    rajakaluves: false,
+    watersheds: false,
+    catchmentDelineation: false,
+    flowDirection: false,
+    flowAccumulation: false,
+    roads: false,
+    bridges: false,
+    buildings: false,
+    hospitals: false,
+    schools: false,
+    emergencyServices: false,
+  });
+
+  // Map Display Modes Switching Engine
   const handleSelectCityMode = useCallback((mode: CityMapDisplayMode) => {
     setCityDisplayMode(mode);
+    const cleanBase = getCleanLayersBase();
+
+    // Reset mode-specific secondary toggles so previous mode overlays vanish cleanly
+    setContourSettings((prev) => ({ ...prev, enabled: false, filledContours: false }));
+    setTinSettings((prev) => ({ ...prev, enabled: false }));
+    setSlopeSettings((prev) => ({ ...prev, enabled: mode === 'slope-10m' }));
+    setWeatherSettings((prev) => ({ ...prev, weatherRadar: mode === 'weather-intel' }));
+
     switch (mode) {
       case 'photorealistic-3d':
-        setLayers((prev) => ({
-          ...prev,
-          buildings: true,
-          roads: true,
-          bridges: true,
-          lakes: true,
-          terrain3D: true,
-          contourLines: false,
-          filledContours: false,
-          tinMesh: false,
-        }));
+        setLayers(cleanBase);
         handleUpdateLighting({ timeOfDayHours: 14.0, preset: 'noon' });
         setTerrainSettings((prev) => ({ ...prev, elevationExaggeration: 1.5, viewMode: 'oblique' }));
+        setIsInspectorOpen(false);
         break;
       case 'night-3d':
-        setLayers((prev) => ({
-          ...prev,
-          buildings: true,
-          roads: true,
-          bridges: true,
-          lakes: true,
-          terrain3D: true,
-        }));
+        setLayers(cleanBase);
         handleUpdateLighting({ timeOfDayHours: 22.0, preset: 'night' });
+        setTerrainSettings((prev) => ({ ...prev, elevationExaggeration: 1.5, viewMode: 'oblique' }));
         break;
       case 'terrain':
-        setLayers((prev) => ({
-          ...prev,
+        setLayers({
+          ...cleanBase,
           contourLines: true,
           filledContours: true,
           elevationDem: true,
-          buildings: false,
-        }));
+        });
         setContourSettings((prev) => ({ ...prev, enabled: true, filledContours: true }));
+        handleUpdateLighting({ timeOfDayHours: 14.0, preset: 'noon' });
+        setTerrainSettings((prev) => ({ ...prev, elevationExaggeration: 1.8, viewMode: 'oblique' }));
+        break;
+      case 'slope-10m':
+        setLayers({
+          ...cleanBase,
+          slopeAnalysis: true,
+          terrain3D: true,
+          elevationDem: true,
+        });
+        setSlopeSettings((prev) => ({ ...prev, enabled: true, opacity: 0.94 }));
+        handleUpdateLighting({ timeOfDayHours: 14.0, preset: 'noon' });
+        setTerrainSettings((prev) => ({ ...prev, elevationExaggeration: 2.2, viewMode: 'oblique' }));
+        break;
+      case 'aspect-10m':
+        setLayers({
+          ...cleanBase,
+          aspectAnalysis: true,
+          terrain3D: true,
+          elevationDem: true,
+        });
+        setSlopeSettings((prev) => ({ ...prev, enabled: false, opacity: 0.94 }));
+        handleUpdateLighting({ timeOfDayHours: 14.0, preset: 'noon' });
+        setTerrainSettings((prev) => ({ ...prev, elevationExaggeration: 2.2, viewMode: 'oblique' }));
         break;
       case 'raised-relief':
-        setLayers((prev) => ({
-          ...prev,
+        setLayers({
+          ...cleanBase,
           terrain3D: true,
           elevationDem: true,
           hillshade: true,
-        }));
-        setTerrainSettings((prev) => ({ ...prev, elevationExaggeration: 3.0 }));
+        });
+        handleUpdateLighting({ timeOfDayHours: 14.0, preset: 'noon' });
+        setTerrainSettings((prev) => ({ ...prev, elevationExaggeration: 3.0, viewMode: 'oblique' }));
         break;
       case 'gis-analysis':
-        setLayers((prev) => ({
-          ...prev,
+        setLayers({
+          ...cleanBase,
           tinMesh: true,
           catchmentDelineation: true,
           watersheds: true,
-          slopeAnalysis: true,
-        }));
+        });
         setTinSettings((prev) => ({ ...prev, enabled: true }));
+        handleUpdateLighting({ timeOfDayHours: 14.0, preset: 'noon' });
         break;
       case 'flood-simulation':
-        setLayers((prev) => ({
-          ...prev,
+        setLayers({
+          ...cleanBase,
           floodSimulation: true,
           floodRiskZones: true,
           floodedStructures: true,
           floodAffectedRoads: true,
-          buildings: true,
-        }));
+        });
+        if (!simResult) {
+          setSimResult(runFloodSimulation(simulationParams));
+        }
         setCurrentModule('simulation');
         setIsInspectorOpen(true);
         break;
       case 'weather-intel':
-        setLayers((prev) => ({
-          ...prev,
+        setLayers({
+          ...cleanBase,
           weatherRadar: true,
           rainfall: true,
-        }));
+        });
         setWeatherSettings((prev) => ({ ...prev, weatherRadar: true }));
         setCurrentModule('weather');
         setIsInspectorOpen(true);
         break;
       case 'satellite':
-        setLayers((prev) => ({
-          ...prev,
-          contourLines: false,
-          filledContours: false,
-          tinMesh: false,
-          buildings: false,
-        }));
+        setLayers(cleanBase);
+        handleUpdateLighting({ timeOfDayHours: 14.0, preset: 'noon' });
+        setTerrainSettings((prev) => ({ ...prev, elevationExaggeration: 1.5, viewMode: 'oblique' }));
         break;
       case 'hybrid':
-        setLayers((prev) => ({
-          ...prev,
-          buildings: true,
-          roads: true,
-          bridges: true,
-        }));
+        setLayers(cleanBase);
+        handleUpdateLighting({ timeOfDayHours: 14.0, preset: 'noon' });
+        setTerrainSettings((prev) => ({ ...prev, elevationExaggeration: 1.5, viewMode: 'oblique' }));
         break;
       case '2d-standard':
+        setLayers(cleanBase);
+        handleUpdateLighting({ timeOfDayHours: 14.0, preset: 'noon' });
         setTerrainSettings((prev) => ({ ...prev, viewMode: 'top-down' }));
         break;
       default:
         break;
     }
-  }, [handleUpdateLighting]);
+  }, [handleUpdateLighting, simResult, simulationParams]);
 
   // Handle GIS Module Switching
   const handleSelectModule = (mod: GISModuleView) => {

@@ -37,6 +37,10 @@ import {
   getElevationColor,
   BENGALURU_BOUNDS,
 } from '@/lib/gis/dem-data';
+import {
+  createCesiumTerrainAnalysisImageryProvider,
+  inspectRealTerrariumPoint,
+} from '@/lib/gis/slope-tile-renderer';
 import { generateBengaluruTIN } from '@/lib/gis/tin-service';
 import { BENGALURU_LAKES, RAJAKALUVE_SEGMENTS, WATERSHED_BOUNDARIES } from '@/lib/gis/hydrology-data';
 import {
@@ -190,7 +194,11 @@ export default function CesiumViewer({
   });
 
   const radarLayerRef = useRef<any>(null);
+  const slopeLayerRef = useRef<any>(null);
+  const aspectLayerRef = useRef<any>(null);
   const baseImageryLayerRef = useRef<any>(null);
+  const overlayImageryRef = useRef<any>(null);
+  const currentBaseKeyRef = useRef<string>('satellite');
 
   // 1. Initialize CesiumJS WebGL Engine with 8K-Ready Pipeline
   useEffect(() => {
@@ -213,12 +221,19 @@ export default function CesiumViewer({
 
         let terrainProvider: any;
         try {
-          terrainProvider = await Cesium.createWorldTerrainAsync({
-            requestVertexNormals: true,
-            requestWaterMask: true,
-          });
+          // Real multi-resolution global Terrain3D mesh (no Cesium Ion token required)
+          terrainProvider = await Cesium.ArcGISTiledElevationTerrainProvider.fromUrl(
+            'https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer'
+          );
         } catch {
-          terrainProvider = new Cesium.EllipsoidTerrainProvider();
+          try {
+            terrainProvider = await Cesium.createWorldTerrainAsync({
+              requestVertexNormals: true,
+              requestWaterMask: true,
+            });
+          } catch {
+            terrainProvider = new Cesium.EllipsoidTerrainProvider();
+          }
         }
 
         const viewer = new Cesium.Viewer(containerRef.current, {
@@ -297,7 +312,12 @@ export default function CesiumViewer({
             const cartographic = Cesium.Cartographic.fromCartesian(cartesian);
             const lng = Cesium.Math.toDegrees(cartographic.longitude);
             const lat = Cesium.Math.toDegrees(cartographic.latitude);
-            const elev = getElevationAt(lat, lng);
+            const hasRealTerrain = !(
+              viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider
+            );
+            const elev = hasRealTerrain
+              ? Math.round((cartographic.height / Math.max(1, terrainSettings.elevationExaggeration)) * 10) / 10
+              : getElevationAt(lat, lng);
             onMouseMoveCoords({ lat, lng, elev });
           }
         }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
@@ -367,8 +387,10 @@ export default function CesiumViewer({
           const cartographic = Cesium.Cartographic.fromCartesian(cartesian);
           const lng = Cesium.Math.toDegrees(cartographic.longitude);
           const lat = Cesium.Math.toDegrees(cartographic.latitude);
-          const inspection = inspectPointTerrain(lat, lng);
-          onInspectLocation(inspection);
+          onInspectLocation(inspectPointTerrain(lat, lng));
+          inspectRealTerrariumPoint(lat, lng).then((realInspection) => {
+            onInspectLocation(realInspection);
+          });
         }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
         viewerRef.current = viewer;
@@ -430,8 +452,13 @@ export default function CesiumViewer({
     const Cesium = (window as any).Cesium;
     const viewer = viewerRef.current;
 
-    viewer.scene.globe.enableLighting = true;
-    viewer.shadows = lightingSettings.enableShadows;
+    const unshadedTerrainMode =
+      cityDisplayMode === 'slope-10m' ||
+      cityDisplayMode === 'aspect-10m' ||
+      (layers.slopeAnalysis && slopeSettings?.enabled) ||
+      layers.aspectAnalysis;
+    viewer.scene.globe.enableLighting = !unshadedTerrainMode;
+    viewer.shadows = unshadedTerrainMode ? false : lightingSettings.enableShadows;
 
     // Convert timeOfDayHours (0-24) to Cesium JulianDate
     const now = new Date();
@@ -447,7 +474,7 @@ export default function CesiumViewer({
     } catch {
       // Fallback
     }
-  }, [isReady, lightingSettings]);
+  }, [isReady, lightingSettings, cityDisplayMode, layers.slopeAnalysis, layers.aspectAnalysis, slopeSettings?.enabled]);
 
   // 4. Photorealistic 3D Buildings & Rooftop Architectural Details
   useEffect(() => {
@@ -1270,6 +1297,121 @@ export default function CesiumViewer({
       radarLayerRef.current = layer;
     }
   }, [isReady, layers.weatherRadar, weatherSettings.weatherRadar, weatherSettings.radarOpacity]);
+
+  // Clean Display Mode Base Map & Hybrid Label Switching (No colorful polygon clutter)
+  useEffect(() => {
+    if (!isReady || !viewerRef.current) return;
+    const Cesium = (window as any).Cesium;
+    const viewer = viewerRef.current;
+
+    const desiredBaseKey =
+      cityDisplayMode === '2d-standard'
+        ? 'road'
+        : cityDisplayMode === 'night-3d'
+        ? 'dark'
+        : 'satellite';
+
+    if (currentBaseKeyRef.current !== desiredBaseKey) {
+      if (baseImageryLayerRef.current) {
+        viewer.imageryLayers.remove(baseImageryLayerRef.current, false);
+      }
+
+      const url =
+        desiredBaseKey === 'road'
+          ? 'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png'
+          : desiredBaseKey === 'dark'
+          ? 'https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'
+          : 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+
+      const provider = new Cesium.UrlTemplateImageryProvider({
+        url,
+        maximumLevel: 19,
+        credit: desiredBaseKey === 'satellite' ? 'Esri, Maxar, Earthstar Geographics' : 'CARTO',
+      });
+      baseImageryLayerRef.current = viewer.imageryLayers.addImageryProvider(provider, 0);
+      currentBaseKeyRef.current = desiredBaseKey;
+    }
+
+    // Hybrid mode adds clean street/place label overlay without polygons
+    if (overlayImageryRef.current) {
+      viewer.imageryLayers.remove(overlayImageryRef.current, false);
+      overlayImageryRef.current = null;
+    }
+    if (cityDisplayMode === 'hybrid') {
+      const labelsProvider = new Cesium.UrlTemplateImageryProvider({
+        url: 'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+        maximumLevel: 19,
+        credit: 'Esri Labels',
+      });
+      const lblLayer = viewer.imageryLayers.addImageryProvider(labelsProvider);
+      lblLayer.alpha = 0.9;
+      overlayImageryRef.current = lblLayer;
+    }
+  }, [isReady, cityDisplayMode]);
+
+  // Slope & Aspect (10m Resolution) Real-DEM Terrain Analysis Layers
+  const isSlopeActive =
+    cityDisplayMode === 'slope-10m' || (layers.slopeAnalysis && slopeSettings?.enabled);
+  const isAspectActive = cityDisplayMode === 'aspect-10m' || layers.aspectAnalysis;
+
+  useEffect(() => {
+    if (!isReady || !viewerRef.current) return;
+    const Cesium = (window as any).Cesium;
+    const viewer = viewerRef.current;
+
+    const syncAnalysisLayer = (
+      ref: React.MutableRefObject<any>,
+      active: boolean,
+      mode: 'slope' | 'aspect',
+      alpha: number
+    ) => {
+      if (ref.current) {
+        viewer.imageryLayers.remove(ref.current, false);
+        ref.current = null;
+      }
+      if (active) {
+        const provider = createCesiumTerrainAnalysisImageryProvider(Cesium, mode);
+        const insertIdx = Math.min(1, viewer.imageryLayers.length);
+        const layer = viewer.imageryLayers.addImageryProvider(provider, insertIdx);
+        layer.alpha = alpha;
+        ref.current = layer;
+      }
+    };
+
+    syncAnalysisLayer(
+      slopeLayerRef,
+      Boolean(isSlopeActive),
+      'slope',
+      cityDisplayMode === 'slope-10m' ? 0.94 : (slopeSettings?.opacity ?? 0.85)
+    );
+    syncAnalysisLayer(
+      aspectLayerRef,
+      Boolean(isAspectActive),
+      'aspect',
+      cityDisplayMode === 'aspect-10m' ? 0.94 : (slopeSettings?.opacity ?? 0.85)
+    );
+
+    if (overlayImageryRef.current) {
+      viewer.imageryLayers.raiseToTop(overlayImageryRef.current);
+    }
+  }, [isReady, isSlopeActive, isAspectActive, cityDisplayMode]);
+
+  // Smooth opacity updates without tile reload
+  useEffect(() => {
+    if (!isReady) return;
+    if (slopeLayerRef.current) {
+      slopeLayerRef.current.alpha =
+        cityDisplayMode === 'slope-10m'
+          ? Math.max(0.25, slopeSettings?.opacity ?? 0.94)
+          : (slopeSettings?.opacity ?? 0.85);
+    }
+    if (aspectLayerRef.current) {
+      aspectLayerRef.current.alpha =
+        cityDisplayMode === 'aspect-10m'
+          ? Math.max(0.25, slopeSettings?.opacity ?? 0.94)
+          : (slopeSettings?.opacity ?? 0.85);
+    }
+  }, [isReady, slopeSettings?.opacity, cityDisplayMode]);
 
   // Interactive Flood Simulation (Animated 3D Water Rise & Inundation Mesh)
   useEffect(() => {
