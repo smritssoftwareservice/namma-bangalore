@@ -100,12 +100,12 @@ export default function MyReportsPage() {
           onClick={() => setTab('pending')}
           className={`p-4 rounded-2xl border transition cursor-pointer ${
             tab === 'pending'
-              ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+              ? 'bg-[#00c4b4]/15 border-[#00c4b4]/40 text-[#5eead4]'
               : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:border-slate-700'
           }`}
         >
           <span className="text-[11px] font-bold uppercase tracking-wider block">Pending Review</span>
-          <span className="text-2xl font-black text-amber-400 mt-1 block">{pending}</span>
+          <span className="text-2xl font-black text-[#00c4b4] mt-1 block">{pending}</span>
         </div>
 
         <div

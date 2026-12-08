@@ -107,7 +107,7 @@ export function GISWeatherPanel({
 
         <div className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80">
           <div className="flex items-center gap-1.5 text-slate-400 text-[10px] uppercase font-semibold">
-            <Thermometer className="w-3.5 h-3.5 text-amber-400" />
+            <Thermometer className="w-3.5 h-3.5 text-[#00c4b4]" />
             Temperature
           </div>
           <div className="text-xl font-black text-white font-mono mt-1">

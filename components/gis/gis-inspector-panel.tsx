@@ -96,13 +96,13 @@ export function GISInspectorPanel({ data, onClose, onSimulateHere }: GISInspecto
 
         <div className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80">
           <div className="flex items-center gap-1.5 text-slate-400 text-[10px] uppercase font-semibold">
-            <TrendingUp className="w-3.5 h-3.5 text-amber-400" />
+            <TrendingUp className="w-3.5 h-3.5 text-[#00c4b4]" />
             Terrain Slope
           </div>
           <div className="text-xl font-black text-white font-mono mt-1">
             {data.slopeDegrees}° <span className="text-xs text-slate-400 font-normal">({data.slopePercent}%)</span>
           </div>
-          <div className="text-[9px] text-amber-400 font-semibold mt-0.5">
+          <div className="text-[9px] text-[#00c4b4] font-semibold mt-0.5">
             {data.slopeClassification}
           </div>
         </div>
@@ -147,7 +147,7 @@ export function GISInspectorPanel({ data, onClose, onSimulateHere }: GISInspecto
             data.waterAccumulationRisk === 'High'
               ? 'bg-red-500/20 text-red-300 border border-red-500/40'
               : data.waterAccumulationRisk === 'Moderate'
-              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+              ? 'bg-[#00c4b4]/20 text-[#5eead4] border border-[#00c4b4]/40'
               : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
           }`}
         >

@@ -78,7 +78,7 @@ export function GISLayerPanel({
   };
 
   const palettes: Array<{ id: ElevationColorPalette; label: string }> = [
-    { id: 'green-yellow-orange', label: 'Green → Yellow → Orange (Ref 1)' },
+    { id: 'green-yellow-orange', label: 'Green → Teal → Orange (Ref 1)' },
     { id: 'blue-green', label: 'Blue → Green (Hydro)' },
     { id: 'terrain-elevation', label: 'Terrain Earth Tones' },
     { id: 'grayscale', label: 'Analytical Grayscale' },
@@ -229,7 +229,7 @@ export function GISLayerPanel({
               <div className="space-y-1.5 bg-slate-950/50 p-2 rounded-lg border border-slate-800/50">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <Triangle className="w-3.5 h-3.5 text-amber-400" />
+                    <Triangle className="w-3.5 h-3.5 text-[#00c4b4]" />
                     <div>
                       <span className="font-medium text-[11px]">TIN Terrain Model</span>
                       <div className="text-[9px] text-slate-400">Delaunay Triangular Mesh</div>
@@ -238,7 +238,7 @@ export function GISLayerPanel({
                   <button
                     onClick={() => onUpdateLayer('tinMesh', !layers.tinMesh)}
                     className={`p-1 rounded transition ${
-                      layers.tinMesh ? 'text-amber-400 bg-amber-950/60' : 'text-slate-500 hover:text-slate-300'
+                      layers.tinMesh ? 'text-[#00c4b4] bg-[#00c4b4]/15' : 'text-slate-500 hover:text-slate-300'
                     }`}
                   >
                     {layers.tinMesh ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -252,7 +252,7 @@ export function GISLayerPanel({
                         type="checkbox"
                         checked={tinSettings.showWireframe}
                         onChange={(e) => onUpdateTIN({ showWireframe: e.target.checked })}
-                        className="accent-amber-500 rounded"
+                        className="accent-[#00c4b4] rounded"
                       />
                       <span>Show Triangle Wireframe</span>
                     </label>
@@ -287,7 +287,7 @@ export function GISLayerPanel({
                       className="w-3.5 h-3.5 rounded border border-orange-500/50 shrink-0"
                       style={{
                         background:
-                          'linear-gradient(135deg, #1a0406 0%, #b91c1c 40%, #f97316 70%, #fef08a 100%)',
+                          'linear-gradient(135deg, #1a0406 0%, #b91c1c 40%, #f97316 70%, #00c4b4 100%)',
                       }}
                     />
                     <div>
@@ -316,7 +316,7 @@ export function GISLayerPanel({
                       className="w-3.5 h-3.5 rounded-full border border-fuchsia-500/50 shrink-0"
                       style={{
                         background:
-                          'conic-gradient(from 0deg, #2563eb, #6d28d9, #db2777, #ea580c, #f97316, #facc15, #a3e635, #10b981, #2563eb)',
+                          'conic-gradient(from 0deg, #2563eb, #6d28d9, #db2777, #ea580c, #f97316, #00c4b4, #a3e635, #10b981, #2563eb)',
                       }}
                     />
                     <div>

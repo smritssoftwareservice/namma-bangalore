@@ -106,7 +106,7 @@ export default function HazardDetailPage({
   if (!hazard) {
     return (
       <div className="min-h-[calc(100vh-64px)] flex flex-col items-center justify-center text-center p-4">
-        <AlertTriangle className="w-10 h-10 text-amber-400 mb-2" />
+        <AlertTriangle className="w-10 h-10 text-[#00c4b4] mb-2" />
         <h2 className="text-lg font-bold text-white">Hazard Record Not Found</h2>
         <p className="text-xs text-slate-400 mt-1 mb-4">
           The requested hazard report may have been archived or removed.
@@ -214,9 +214,9 @@ export default function HazardDetailPage({
 
         {/* Verification Status Banner */}
         {isUnverified ? (
-          <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs flex items-center justify-between">
+          <div className="p-3 rounded-2xl bg-[#00c4b4]/15 border border-[#00c4b4]/30 text-[#5eead4] text-xs flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0" />
+              <AlertTriangle className="w-4 h-4 text-[#00c4b4] flex-shrink-0" />
               <div>
                 <strong>Reported — pending verification.</strong> This incident is an assistive
                 citizen report. It is awaiting municipal inspector confirmation.
@@ -388,7 +388,7 @@ export default function HazardDetailPage({
               { label: 'Severity Factor (30%)', pct: 75, color: 'bg-red-500' },
               { label: 'Precipitation Runoff (20%)', pct: 60, color: 'bg-cyan-500' },
               { label: 'Surface Waterlogging (20%)', pct: 85, color: 'bg-blue-500' },
-              { label: 'Historical Incident Rate (10%)', pct: 40, color: 'bg-yellow-500' },
+              { label: 'Historical Incident Rate (10%)', pct: 40, color: 'bg-[#00c4b4]' },
               { label: 'Arterial Road Weight (10%)', pct: 80, color: 'bg-purple-500' },
             ].map((factor, idx) => (
               <div key={idx} className="space-y-1">
@@ -500,11 +500,11 @@ export default function HazardDetailPage({
             disabled={voting || voted !== null}
             className={`flex-1 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 border ${
               voted === 'STILL_PRESENT'
-                ? 'bg-amber-500/20 border-amber-500 text-amber-300'
-                : 'bg-slate-950 border-slate-800 hover:border-amber-500/40 text-slate-200'
+                ? 'bg-[#00c4b4]/20 border-[#00c4b4] text-[#5eead4]'
+                : 'bg-slate-950 border-slate-800 hover:border-[#00c4b4]/40 text-slate-200'
             }`}
           >
-            <ThumbsUp className="w-3.5 h-3.5 text-amber-400" />
+            <ThumbsUp className="w-3.5 h-3.5 text-[#00c4b4]" />
             Yes, Still Present ({hazard.confirmations_count?.still_present || 0})
           </button>
 

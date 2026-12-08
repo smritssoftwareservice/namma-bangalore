@@ -93,8 +93,8 @@ export function MapLayersPanel({ layers, onChange, onClose }: MapLayersPanelProp
                 <span
                   className={`absolute -top-1.5 -right-1 px-1.5 py-0.2 rounded-full text-slate-950 font-black text-[8px] tracking-wide uppercase ${
                     b.badge === '10M ASPECT'
-                      ? 'bg-gradient-to-r from-blue-500 via-fuchsia-400 to-amber-300'
-                      : 'bg-gradient-to-r from-red-600 via-orange-500 to-amber-300'
+                      ? 'bg-gradient-to-r from-blue-500 via-fuchsia-400 to-[#00c4b4]'
+                      : 'bg-gradient-to-r from-red-600 via-orange-500 to-[#00c4b4]'
                   }`}
                 >
                   {b.badge}
@@ -135,7 +135,7 @@ export function MapLayersPanel({ layers, onChange, onClose }: MapLayersPanelProp
               className="w-3.5 h-3.5 rounded border border-orange-500/50 shrink-0"
               style={{
                 background:
-                  'linear-gradient(135deg, #1a0406 0%, #b91c1c 40%, #f97316 70%, #fef08a 100%)',
+                  'linear-gradient(135deg, #1a0406 0%, #b91c1c 40%, #f97316 70%, #00c4b4 100%)',
               }}
             />
             <div>
@@ -157,7 +157,7 @@ export function MapLayersPanel({ layers, onChange, onClose }: MapLayersPanelProp
               className="w-3.5 h-3.5 rounded-full border border-fuchsia-500/50 shrink-0"
               style={{
                 background:
-                  'conic-gradient(from 0deg, #2563eb, #6d28d9, #db2777, #ea580c, #f97316, #facc15, #a3e635, #10b981, #2563eb)',
+                  'conic-gradient(from 0deg, #2563eb, #6d28d9, #db2777, #ea580c, #f97316, #00c4b4, #a3e635, #10b981, #2563eb)',
               }}
             />
             <div>

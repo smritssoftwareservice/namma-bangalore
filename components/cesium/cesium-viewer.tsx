@@ -537,9 +537,9 @@ export default function CesiumViewer({
             position: domeCenter,
             ellipsoid: {
               radii: new Cesium.Cartesian3(16.0, 16.0, 10.0),
-              material: Cesium.Color.fromCssColorString('#f59e0b'), // Golden Dome
+              material: Cesium.Color.fromCssColorString('#00c4b4'), // Golden Dome
               outline: true,
-              outlineColor: Cesium.Color.fromCssColorString('#b45309'),
+              outlineColor: Cesium.Color.fromCssColorString('#0f766e'),
             },
           });
           tracking.buildingRoofs.push(domeEntity);
@@ -732,7 +732,7 @@ export default function CesiumViewer({
           ]),
           width: 4,
           material: new Cesium.PolylineDashMaterialProperty({
-            color: Cesium.Color.fromCssColorString('#f59e0b'),
+            color: Cesium.Color.fromCssColorString('#00c4b4'),
             dashLength: 12.0,
           }),
           clampToGround: true,
@@ -772,7 +772,7 @@ export default function CesiumViewer({
       position: cartesian,
       point: {
         pixelSize: 8,
-        color: Cesium.Color.fromCssColorString('#f59e0b'),
+        color: Cesium.Color.fromCssColorString('#00c4b4'),
         outlineColor: Cesium.Color.BLACK,
         outlineWidth: 2,
         heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
@@ -786,7 +786,7 @@ export default function CesiumViewer({
         polyline: {
           positions,
           width: 3,
-          material: Cesium.Color.fromCssColorString('#f59e0b'),
+          material: Cesium.Color.fromCssColorString('#00c4b4'),
           clampToGround: true,
         },
       });
@@ -911,7 +911,7 @@ export default function CesiumViewer({
 
         const waterColor =
           lake.status === 'Alert'
-            ? Cesium.Color.fromCssColorString('#f59e0b').withAlpha(0.7)
+            ? Cesium.Color.fromCssColorString('#00c4b4').withAlpha(0.7)
             : Cesium.Color.fromCssColorString('#0284c7').withAlpha(0.75);
 
         const lakeEntity = viewer.entities.add({
@@ -1241,7 +1241,7 @@ export default function CesiumViewer({
         ),
         point: {
           pixelSize: 12,
-          color: Cesium.Color.fromCssColorString('#f59e0b'),
+          color: Cesium.Color.fromCssColorString('#00c4b4'),
           outlineColor: Cesium.Color.BLACK,
           outlineWidth: 2,
           heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,

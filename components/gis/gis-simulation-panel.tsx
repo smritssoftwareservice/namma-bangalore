@@ -166,7 +166,7 @@ export function GISSimulationPanel({
           disabled={!result}
           className={`px-3 py-2 rounded-xl border transition ${
             isSimulating
-              ? 'bg-amber-500/20 border-amber-500 text-amber-300'
+              ? 'bg-[#00c4b4]/20 border-[#00c4b4] text-[#5eead4]'
               : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white disabled:opacity-40'
           }`}
           title={isSimulating ? 'Pause Playback' : 'Play Animated Rise'}
@@ -223,7 +223,7 @@ export function GISSimulationPanel({
 
             <div className="p-1.5 rounded-lg bg-slate-950/60 border border-slate-800/60">
               <div className="text-[9px] text-slate-400">Facilities</div>
-              <div className="text-xs font-bold text-amber-400 font-mono">
+              <div className="text-xs font-bold text-[#00c4b4] font-mono">
                 {result.affectedInfrastructure.criticalFacilitiesCount}
               </div>
             </div>

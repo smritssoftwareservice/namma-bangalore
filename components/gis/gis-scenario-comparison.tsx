@@ -139,7 +139,7 @@ export function GISScenarioComparison({
 
         {/* Right: Comparison Scenario Selector */}
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-amber-300">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#5eead4]">
             <span>Severe Deluge Scenario:</span>
             <span className="font-mono">{compMm} mm</span>
           </div>
@@ -150,7 +150,7 @@ export function GISScenarioComparison({
                 onClick={() => setCompMm(sc)}
                 className={`flex-1 py-1 rounded text-[10px] font-mono transition ${
                   compMm === sc
-                    ? 'bg-amber-500 text-slate-950 font-black'
+                    ? 'bg-[#00c4b4] text-slate-950 font-black'
                     : 'bg-slate-800 text-slate-400 hover:text-white'
                 }`}
               >
@@ -202,9 +202,9 @@ export function GISScenarioComparison({
         </div>
 
         {/* RIGHT PANEL: Alternative Deluge Scenario */}
-        <div className="rounded-xl border border-amber-500/30 bg-slate-900/80 p-3.5 space-y-2.5">
+        <div className="rounded-xl border border-[#00c4b4]/30 bg-slate-900/80 p-3.5 space-y-2.5">
           <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-            <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold">
+            <span className="px-2 py-0.5 rounded bg-[#00c4b4]/20 text-[#5eead4] font-mono text-[10px] font-bold">
               MAP B: SCENARIO ({compMm}mm)
             </span>
             <span className="text-slate-400 text-[10px]">Water Stage: +{compSim.simulatedWaterLevelMeters}m</span>
@@ -213,26 +213,26 @@ export function GISScenarioComparison({
           <div className="space-y-1.5">
             <div className="flex justify-between">
               <span className="text-slate-400">Flooded Extent:</span>
-              <span className="font-mono font-bold text-amber-300">{compSim.inundationAreaSqKm} km²</span>
+              <span className="font-mono font-bold text-[#5eead4]">{compSim.inundationAreaSqKm} km²</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Submerged Roads:</span>
-              <span className="font-mono font-bold text-amber-300">{compInfra.totalSubmergedRoadKm} km</span>
+              <span className="font-mono font-bold text-[#5eead4]">{compInfra.totalSubmergedRoadKm} km</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Flooded Structures:</span>
-              <span className="font-mono font-bold text-amber-300">{compInfra.totalAffectedStructures} buildings</span>
+              <span className="font-mono font-bold text-[#5eead4]">{compInfra.totalAffectedStructures} buildings</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Runoff Volume:</span>
-              <span className="font-mono font-bold text-amber-300">{(compSim.totalRunoffVolumeM3 / 1000).toLocaleString()} m³</span>
+              <span className="font-mono font-bold text-[#5eead4]">{(compSim.totalRunoffVolumeM3 / 1000).toLocaleString()} m³</span>
             </div>
           </div>
 
           {onApplyScenarioToMap && (
             <button
               onClick={() => onApplyScenarioToMap(compMm)}
-              className="w-full mt-2 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-[10px] font-semibold transition"
+              className="w-full mt-2 py-1.5 rounded-lg bg-[#00c4b4]/20 hover:bg-[#00c4b4]/30 text-[#5eead4] border border-[#00c4b4]/40 text-[10px] font-semibold transition"
             >
               Apply Scenario to 3D Map
             </button>

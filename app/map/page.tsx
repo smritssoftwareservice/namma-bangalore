@@ -344,7 +344,7 @@ export default function MapPage() {
               className="w-3 h-3 rounded-sm border border-orange-400/60 shrink-0"
               style={{
                 background:
-                  'linear-gradient(135deg, #1a0406 0%, #b91c1c 40%, #f97316 70%, #fef08a 100%)',
+                  'linear-gradient(135deg, #1a0406 0%, #b91c1c 40%, #f97316 70%, #00c4b4 100%)',
               }}
             />
             <span>Slope 10m {layers.slope10mOverlay || layers.baseMap === 'slope10m' ? '[ON]' : '[OFF]'}</span>
@@ -368,7 +368,7 @@ export default function MapPage() {
               className="w-3 h-3 rounded-full border border-fuchsia-400/60 shrink-0"
               style={{
                 background:
-                  'conic-gradient(from 0deg, #2563eb, #6d28d9, #db2777, #ea580c, #f97316, #facc15, #a3e635, #10b981, #2563eb)',
+                  'conic-gradient(from 0deg, #2563eb, #6d28d9, #db2777, #ea580c, #f97316, #00c4b4, #a3e635, #10b981, #2563eb)',
               }}
             />
             <span>Aspect 10m {layers.aspect10mOverlay || layers.baseMap === 'aspect10m' ? '[ON]' : '[OFF]'}</span>

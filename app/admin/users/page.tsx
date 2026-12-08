@@ -113,7 +113,7 @@ export default function AdminUsersPage() {
                         u.role === 'ADMIN'
                           ? 'bg-purple-500/20 text-purple-300 border-purple-500/40'
                           : u.role === 'FIELD_WORKER'
-                          ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                          ? 'bg-[#00c4b4]/20 text-[#5eead4] border-[#00c4b4]/40'
                           : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                       }`}
                     >

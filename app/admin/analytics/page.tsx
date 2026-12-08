@@ -134,7 +134,7 @@ export default function AdminAnalyticsPage() {
               ].map((row, idx) => (
                 <tr key={idx} className="hover:bg-slate-850/40 transition">
                   <td className="p-3 font-semibold text-white">{row.road}</td>
-                  <td className="p-3 font-bold text-amber-400">{row.hazards}</td>
+                  <td className="p-3 font-bold text-[#00c4b4]">{row.hazards}</td>
                   <td className="p-3 text-cyan-300">{row.water}</td>
                   <td className="p-3 text-slate-400">{row.factor}</td>
                   <td className="p-3">

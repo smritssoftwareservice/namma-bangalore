@@ -171,7 +171,7 @@ export function getElevationColor(
       // Reference Image 1 Classic Topo Hypsometric:
       // Low: Emerald / Forest Green (#22c55e, #15803d)
       // Mid-low: Lime / Yellow-Green (#84cc16)
-      // Mid: Yellow / Gold (#eab308)
+      // Mid: Teal (#00c4b4)
       // High: Warm Orange (#f97316)
       // Peak: Auburn / Terracotta Red (#dc2626, #b91c1c)
       if (norm < 0.25) {
@@ -182,18 +182,18 @@ export function getElevationColor(
         const b = 61 + t * (22 - 61);
         return rgbToHex(r, g, b);
       } else if (norm < 0.5) {
-        // Light Green to Yellow
+        // Light Green to Teal (#00c4b4)
         const t = (norm - 0.25) / 0.25;
-        const r = 132 + t * (234 - 132);
-        const g = 204 + t * (179 - 204);
-        const b = 22 + t * (8 - 22);
+        const r = 132 + t * (0 - 132);
+        const g = 204 + t * (196 - 204);
+        const b = 22 + t * (180 - 22);
         return rgbToHex(r, g, b);
       } else if (norm < 0.75) {
-        // Yellow to Orange
+        // Teal (#00c4b4) to Orange
         const t = (norm - 0.5) / 0.25;
-        const r = 234 + t * (249 - 234);
-        const g = 179 - t * (179 - 115);
-        const b = 8 + t * (22 - 8);
+        const r = 0 + t * (249 - 0);
+        const g = 196 - t * (196 - 115);
+        const b = 180 + t * (22 - 180);
         return rgbToHex(r, g, b);
       } else {
         // Orange to Auburn Red

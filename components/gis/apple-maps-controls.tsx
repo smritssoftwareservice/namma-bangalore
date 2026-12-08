@@ -269,7 +269,7 @@ export function AppleMapsControls({
                     className={`w-full text-left px-2.5 py-1.5 rounded-xl text-xs flex items-center justify-between transition ${
                       currentMode === mode.id
                         ? mode.swatchType === 'slope'
-                          ? 'bg-orange-500/20 text-amber-300 font-bold border border-orange-500/40'
+                          ? 'bg-orange-500/20 text-[#5eead4] font-bold border border-orange-500/40'
                           : mode.swatchType === 'aspect'
                           ? 'bg-purple-500/20 text-fuchsia-300 font-bold border border-fuchsia-500/40'
                           : 'bg-sky-500/20 text-sky-400 font-bold border border-sky-500/40'
@@ -282,7 +282,7 @@ export function AppleMapsControls({
                           className="w-4 h-4 rounded shrink-0 border border-orange-400/50 shadow-inner"
                           style={{
                             background:
-                              'linear-gradient(135deg, #1a0406 0%, #b91c1c 35%, #f97316 68%, #fef08a 100%)',
+                              'linear-gradient(135deg, #1a0406 0%, #b91c1c 35%, #f97316 68%, #00c4b4 100%)',
                           }}
                         />
                       ) : mode.swatchType === 'aspect' ? (
@@ -290,7 +290,7 @@ export function AppleMapsControls({
                           className="w-4 h-4 rounded-full shrink-0 border border-fuchsia-400/60 shadow-inner"
                           style={{
                             background:
-                              'conic-gradient(from 0deg, #2563eb, #6d28d9, #db2777, #ea580c, #f97316, #facc15, #a3e635, #10b981, #2563eb)',
+                              'conic-gradient(from 0deg, #2563eb, #6d28d9, #db2777, #ea580c, #f97316, #00c4b4, #a3e635, #10b981, #2563eb)',
                           }}
                         />
                       ) : (
@@ -362,12 +362,12 @@ export function AppleMapsControls({
           onClick={onToggleOrbit}
           className={`w-10 h-10 rounded-2xl backdrop-blur-xl border shadow-xl flex items-center justify-center transition ${
             isOrbiting
-              ? 'bg-amber-500 text-slate-950 border-amber-400 animate-spin-slow'
+              ? 'bg-[#00c4b4] text-slate-950 border-[#5eead4] animate-spin-slow'
               : 'bg-slate-900/90 border-slate-700/80 text-slate-300 hover:text-white hover:bg-slate-800'
           }`}
           title={isOrbiting ? 'Stop Camera Orbit' : 'Orbit Around Location'}
         >
-          <RotateCw className="w-4 h-4 text-amber-400" />
+          <RotateCw className="w-4 h-4 text-[#00c4b4]" />
         </button>
 
         {/* Cinematic Flyover Mode */}
@@ -389,7 +389,7 @@ export function AppleMapsControls({
             onClick={() => setIsLightingOpen((p) => !p)}
             className={`w-10 h-10 rounded-2xl backdrop-blur-xl border shadow-xl flex items-center justify-center transition ${
               isLightingOpen
-                ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                ? 'bg-[#00c4b4]/20 border-[#00c4b4] text-[#5eead4]'
                 : 'bg-slate-900/90 border-slate-700/80 text-slate-300 hover:text-white hover:bg-slate-800'
             }`}
             title="Day / Night Lighting & Sunlight"
@@ -397,7 +397,7 @@ export function AppleMapsControls({
             {lightingSettings.isNight ? (
               <Moon className="w-4 h-4 text-indigo-300" />
             ) : (
-              <Sun className="w-4 h-4 text-amber-400" />
+              <Sun className="w-4 h-4 text-[#00c4b4]" />
             )}
           </button>
 
@@ -406,7 +406,7 @@ export function AppleMapsControls({
             <div className="absolute right-12 top-0 w-72 bg-slate-900/95 backdrop-blur-2xl border border-slate-700/80 rounded-2xl shadow-2xl p-4 text-xs text-slate-200 z-50 space-y-3">
               <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                 <span className="font-bold text-white flex items-center gap-1.5">
-                  <Sun className="w-4 h-4 text-amber-400" />
+                  <Sun className="w-4 h-4 text-[#00c4b4]" />
                   Solar Lighting & Atmosphere
                 </span>
                 <button
@@ -437,7 +437,7 @@ export function AppleMapsControls({
                       timeOfDayHours: parseFloat(e.target.value),
                     })
                   }
-                  className="w-full accent-amber-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+                  className="w-full accent-[#00c4b4] h-1.5 bg-slate-800 rounded-lg cursor-pointer"
                 />
               </div>
 
@@ -459,7 +459,7 @@ export function AppleMapsControls({
                     }
                     className={`py-1.5 rounded-xl border text-[10px] font-medium transition ${
                       Math.abs(lightingSettings.timeOfDayHours - p.time) < 1
-                        ? 'bg-amber-500/20 border-amber-500 text-amber-300 font-bold'
+                        ? 'bg-[#00c4b4]/20 border-[#00c4b4] text-[#5eead4] font-bold'
                         : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
                     }`}
                   >
@@ -485,7 +485,7 @@ export function AppleMapsControls({
                     type="checkbox"
                     checked={lightingSettings.enableShadows}
                     onChange={(e) => onUpdateLighting({ enableShadows: e.target.checked })}
-                    className="accent-amber-400 rounded"
+                    className="accent-[#00c4b4] rounded"
                   />
                 </label>
               </div>
@@ -691,7 +691,7 @@ export function AppleMapsControls({
               { lbl: 'E (90°)', color: '#db2777' },
               { lbl: 'SE (135°)', color: '#ea580c' },
               { lbl: 'S (180°)', color: '#f97316' },
-              { lbl: 'SW (225°)', color: '#facc15' },
+              { lbl: 'SW (225°)', color: '#00c4b4' },
               { lbl: 'W (270°)', color: '#a3e635' },
               { lbl: 'NW (315°)', color: '#10b981' },
               { lbl: 'Flat', color: '#b0b6be' },

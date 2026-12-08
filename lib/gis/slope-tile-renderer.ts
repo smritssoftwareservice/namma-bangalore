@@ -33,8 +33,8 @@ const SLOPE_COLOR_STOPS: Array<{ t: number; r: number; g: number; b: number }> =
   { t: 0.16, r: 76, g: 9, b: 12 },
   { t: 0.34, r: 175, g: 22, b: 10 },
   { t: 0.56, r: 242, g: 92, b: 5 },
-  { t: 0.78, r: 252, g: 184, b: 19 },
-  { t: 1.0, r: 254, g: 245, b: 168 },
+  { t: 0.78, r: 0, g: 196, b: 180 },
+  { t: 1.0, r: 94, g: 234, b: 212 },
 ];
 
 /**
@@ -48,7 +48,7 @@ const ASPECT_COMPASS_STOPS: Array<{ deg: number; r: number; g: number; b: number
   { deg: 90, r: 219, g: 39, b: 119 },
   { deg: 135, r: 234, g: 88, b: 12 },
   { deg: 180, r: 249, g: 115, b: 22 },
-  { deg: 225, r: 250, g: 204, b: 21 },
+  { deg: 225, r: 0, g: 196, b: 180 },
   { deg: 270, r: 163, g: 230, b: 53 },
   { deg: 315, r: 16, g: 185, b: 129 },
   { deg: 360, r: 37, g: 99, b: 235 },

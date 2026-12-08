@@ -184,7 +184,7 @@ export default function ThreeDGISPlatformPage() {
     filledContours: true,
     interval: 5, // Default to 5m for crystal clear elevation resolution
     majorIntervalMultiplier: 5,
-    majorColor: '#f59e0b',
+    majorColor: '#00c4b4',
     minorColor: '#10b981',
     majorWidth: 2.8,
     minorWidth: 1.2,
@@ -906,14 +906,14 @@ export default function ThreeDGISPlatformPage() {
 
         {/* Floating Active Measurement Readout Bar */}
         {(activeTool === 'measure-distance' || activeTool === 'measure-area') && (
-          <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 px-4 py-2 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-amber-500/40 shadow-xl flex items-center gap-4 text-xs font-mono">
-            <span className="text-amber-400 font-bold flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+          <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 px-4 py-2 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-[#00c4b4]/40 shadow-xl flex items-center gap-4 text-xs font-mono">
+            <span className="text-[#00c4b4] font-bold flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#00c4b4] animate-ping" />
               GIS MEASURE ACTIVE: Click points on 3D terrain
             </span>
             <div className="text-white">
               Distance:{' '}
-              <span className="text-amber-300 font-bold">{measureDistanceKm} km</span>
+              <span className="text-[#5eead4] font-bold">{measureDistanceKm} km</span>
               {measureDistanceKm > 0 && (
                 <span className="text-slate-400 text-[10px] ml-1">
                   ({Math.round(measureDistanceKm * 1000)}m)
@@ -923,7 +923,7 @@ export default function ThreeDGISPlatformPage() {
             {activeTool === 'measure-area' && (
               <div className="text-white">
                 Area:{' '}
-                <span className="text-amber-300 font-bold">{measureAreaSqKm} km²</span>
+                <span className="text-[#5eead4] font-bold">{measureAreaSqKm} km²</span>
               </div>
             )}
             <button

@@ -111,7 +111,7 @@ export function MapControls({
           onClick={onToggleMeasure}
           className={`p-2.5 rounded-xl text-xs font-semibold flex items-center justify-center transition ${
             isMeasureMode
-              ? 'bg-amber-500 text-white shadow-md shadow-amber-500/30'
+              ? 'bg-[#00c4b4] text-slate-950 shadow-md shadow-[#00c4b4]/30'
               : 'text-slate-300 hover:text-white hover:bg-slate-800'
           }`}
           title="Measure Distance Tool"

@@ -687,7 +687,7 @@ export function MapContainer({
         source: 'contours-5m-source',
         filter: ['==', ['get', 'isMajor'], true],
         paint: {
-          'line-color': '#f59e0b', // High-contrast amber
+          'line-color': '#00c4b4', // High-contrast teal
           'line-width': 2.4,
           'line-opacity': 0.95,
         },
@@ -759,7 +759,7 @@ export function MapContainer({
             'HAZARD',
             '#ff9900',
             'CAUTION',
-            '#eab308',
+            '#00c4b4',
             '#00ff9d',
           ],
           'line-width': 4.5,

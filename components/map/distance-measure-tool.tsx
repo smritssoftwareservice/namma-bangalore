@@ -17,9 +17,9 @@ export function DistanceMeasureTool({
   onFinish,
 }: DistanceMeasureToolProps) {
   return (
-    <div className="bg-slate-900/95 backdrop-blur-xl border border-amber-500/40 rounded-2xl p-3 shadow-2xl text-xs space-y-2.5 max-w-xs">
+    <div className="bg-slate-900/95 backdrop-blur-xl border border-[#00c4b4]/40 rounded-2xl p-3 shadow-2xl text-xs space-y-2.5 max-w-xs">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5 font-bold text-amber-400">
+        <div className="flex items-center gap-1.5 font-bold text-[#00c4b4]">
           <Ruler className="w-4 h-4" />
           Distance Measurement Tool
         </div>
@@ -35,7 +35,7 @@ export function DistanceMeasureTool({
         <div className="text-[10px] text-slate-400 uppercase font-semibold">
           Cumulative Distance
         </div>
-        <div className="text-xl font-black text-amber-300">
+        <div className="text-xl font-black text-[#5eead4]">
           {totalDistanceKm.toFixed(2)} km
         </div>
         <div className="text-[10px] text-slate-500 mt-0.5">
@@ -57,7 +57,7 @@ export function DistanceMeasureTool({
         </button>
         <button
           onClick={onFinish}
-          className="flex-1 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] flex items-center justify-center gap-1 transition"
+          className="flex-1 py-1.5 rounded-xl bg-[#00c4b4] hover:bg-[#2dd4bf] text-slate-950 font-bold text-[11px] flex items-center justify-center gap-1 transition"
         >
           <Check className="w-3.5 h-3.5" />
           Finish

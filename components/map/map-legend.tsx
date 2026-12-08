@@ -33,7 +33,7 @@ export function MapLegend() {
               <span className="text-slate-300">High Risk</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-yellow-400 ring-2 ring-yellow-400/30"></span>
+              <span className="w-3 h-3 rounded-full bg-[#00c4b4] ring-2 ring-[#00c4b4]/30"></span>
               <span className="text-slate-300">Moderate</span>
             </div>
             <div className="flex items-center gap-2">

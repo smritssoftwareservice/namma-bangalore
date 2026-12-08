@@ -59,9 +59,9 @@ export function AreaSummarySheet({ data, onClose, onViewArea }: AreaSummarySheet
           <span className="text-[10px] text-orange-300 uppercase font-bold block">High</span>
           <span className="text-base font-black text-orange-400">{data.high}</span>
         </div>
-        <div className="p-2 rounded-xl bg-yellow-500/15 border border-yellow-500/30">
-          <span className="text-[10px] text-yellow-300 uppercase font-bold block">Moderate</span>
-          <span className="text-base font-black text-yellow-400">{data.moderate}</span>
+        <div className="p-2 rounded-xl bg-[#00c4b4]/15 border border-[#00c4b4]/30">
+          <span className="text-[10px] text-[#5eead4] uppercase font-bold block">Moderate</span>
+          <span className="text-base font-black text-[#00c4b4]">{data.moderate}</span>
         </div>
       </div>
 
@@ -74,7 +74,7 @@ export function AreaSummarySheet({ data, onClose, onViewArea }: AreaSummarySheet
         </div>
         <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950/60 text-[11px]">
           <span className="flex items-center gap-1.5 text-slate-300">
-            <Hammer className="w-3.5 h-3.5 text-yellow-400" /> Potholes & Craters
+            <Hammer className="w-3.5 h-3.5 text-[#00c4b4]" /> Potholes & Craters
           </span>
           <span className="font-bold text-white">{data.potholes}</span>
         </div>

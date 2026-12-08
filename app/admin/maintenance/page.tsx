@@ -149,7 +149,7 @@ export default function AdminMaintenancePage() {
                         className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full border ${
                           isDone
                             ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                            : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                            : 'bg-[#00c4b4]/20 text-[#5eead4] border-[#00c4b4]/40'
                         }`}
                       >
                         {t.status}

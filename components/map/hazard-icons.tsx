@@ -49,10 +49,10 @@ export function getRiskColor(riskLevel: RiskLevel, status?: HazardStatus): {
       };
     case 'MODERATE':
       return {
-        bg: 'bg-yellow-500/20',
-        text: 'text-yellow-400',
-        border: 'border-yellow-500/40',
-        hex: '#eab308',
+        bg: 'bg-[#00c4b4]/20',
+        text: 'text-[#00c4b4]',
+        border: 'border-[#00c4b4]/40',
+        hex: '#00c4b4',
       };
     case 'LOW':
     default:

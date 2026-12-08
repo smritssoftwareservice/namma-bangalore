@@ -501,7 +501,7 @@ async function runTests() {
     const steepSlope = computeHornSlopeDegrees(steepGrid, 4, 4, 1, 1, 10);
     assert.ok(steepSlope > 20 && steepSlope < 32, `Expected ~26.6° slope, got ${steepSlope}`);
     const [rs, gs, bs] = getSlopeHeatmapRGB(steepSlope);
-    assert.ok(rs >= 250 && gs >= 230 && bs >= 140, `Expected luminous gold-white for steep slope, got ${rs},${gs},${bs}`);
+    assert.ok(rs <= 110 && gs >= 220 && bs >= 200, `Expected luminous teal for steep slope, got ${rs},${gs},${bs}`);
   });
 
   await test('Aspect 10m engine computes cardinal facing directions (N/E/S/W) and compass color wheel accurately', () => {

@@ -53,7 +53,7 @@ export function Navbar() {
             </span>
             <span className="text-orange-400">High: 37</span>
             <span className="text-cyan-400">Waterlogging: 21</span>
-            <span className="text-yellow-400">Potholes: 42</span>
+            <span className="text-[#00c4b4]">Potholes: 42</span>
           </div>
         </div>
         <div className="text-slate-400 hidden lg:block italic text-[11px]">
@@ -183,7 +183,7 @@ export function Navbar() {
                   role === 'ADMIN'
                     ? 'bg-purple-400'
                     : role === 'FIELD_WORKER'
-                    ? 'bg-amber-400'
+                    ? 'bg-[#00c4b4]'
                     : 'bg-emerald-400'
                 }`}
               />

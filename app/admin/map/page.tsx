@@ -84,7 +84,7 @@ export default function AdminMapPage() {
           {[
             { id: 'ALL', label: `All (${hazards.length})` },
             { id: 'CRITICAL', label: 'Critical Risk', color: 'text-red-400' },
-            { id: 'UNVERIFIED', label: 'Unverified Reports', color: 'text-amber-400' },
+            { id: 'UNVERIFIED', label: 'Unverified Reports', color: 'text-[#00c4b4]' },
             { id: 'WATERLOGGING', label: 'Waterlogging', color: 'text-cyan-400' },
             { id: 'MAINTENANCE', label: 'Field Repairs Active', color: 'text-sky-400' },
           ].map((btn) => (

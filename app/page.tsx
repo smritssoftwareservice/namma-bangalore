@@ -108,7 +108,7 @@ export default function LandingPage() {
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-yellow-400"></span>
+              <span className="w-2 h-2 rounded-full bg-[#00c4b4]"></span>
               <span>
                 Potholes: <strong className="text-white">42</strong>
               </span>

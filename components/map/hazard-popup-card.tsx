@@ -69,8 +69,8 @@ export function HazardPopupCard({
 
       {/* Unverified notification banner if applicable */}
       {isUnverified ? (
-        <div className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] flex items-center gap-1.5">
-          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 text-amber-400" />
+        <div className="px-2.5 py-1.5 rounded-lg bg-[#00c4b4]/15 border border-[#00c4b4]/30 text-[#5eead4] text-[11px] flex items-center gap-1.5">
+          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 text-[#00c4b4]" />
           <span>Reported — pending verification</span>
         </div>
       ) : (
@@ -133,7 +133,7 @@ export function HazardPopupCard({
               year: 'numeric',
             })}
           </span>
-          {hazard.is_demo && <span className="text-amber-400 font-semibold">DEMO RECORD</span>}
+          {hazard.is_demo && <span className="text-[#00c4b4] font-semibold">DEMO RECORD</span>}
         </div>
       </div>
 

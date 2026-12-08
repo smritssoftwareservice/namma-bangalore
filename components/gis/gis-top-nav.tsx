@@ -224,7 +224,7 @@ export function GISTopNav({
             }
             className={`p-1.5 rounded-lg transition ${
               activeTool === 'measure-distance'
-                ? 'bg-amber-500 text-slate-950 font-bold'
+                ? 'bg-[#00c4b4] text-slate-950 font-bold'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800'
             }`}
             title="Measure Geodesic Distance Path"

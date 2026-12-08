@@ -108,7 +108,7 @@ export function GISElevationProfileModal({
 
         <div className="p-2 rounded-xl bg-slate-900/60 border border-slate-800/80">
           <div className="text-[9px] text-slate-400 uppercase font-semibold">Avg Elev</div>
-          <div className="text-sm font-black text-amber-300 font-mono mt-0.5">
+          <div className="text-sm font-black text-[#5eead4] font-mono mt-0.5">
             {profile.averageElevationMeters} <span className="text-[9px] text-slate-400 font-normal">m</span>
           </div>
         </div>
@@ -153,7 +153,7 @@ export function GISElevationProfileModal({
         >
           <defs>
             <linearGradient id="profileElevGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.5" />
+              <stop offset="0%" stopColor="#00c4b4" stopOpacity="0.5" />
               <stop offset="60%" stopColor="#10b981" stopOpacity="0.25" />
               <stop offset="100%" stopColor="#0284c7" stopOpacity="0.05" />
             </linearGradient>
@@ -223,7 +223,7 @@ export function GISElevationProfileModal({
           <polyline
             points={polylineStr}
             fill="none"
-            stroke="#f59e0b"
+            stroke="#00c4b4"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -260,7 +260,7 @@ export function GISElevationProfileModal({
               Dist: <strong className="text-white">{hoveredPoint.distanceKm} km</strong>
             </span>
             <span className="text-slate-400">
-              Elev: <strong className="text-amber-300">{hoveredPoint.elevationMeters} m</strong>
+              Elev: <strong className="text-[#5eead4]">{hoveredPoint.elevationMeters} m</strong>
             </span>
             <span className="text-slate-400">
               Slope: <strong className="text-emerald-400">{hoveredPoint.slopeDegrees}°</strong>

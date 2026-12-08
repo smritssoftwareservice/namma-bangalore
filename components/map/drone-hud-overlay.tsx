@@ -106,12 +106,12 @@ export function DroneHudOverlay({
             onClick={onToggle3D}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border backdrop-blur-md text-[11px] font-bold shadow-xl transition ${
               is3D
-                ? 'bg-amber-500/20 border-amber-500/70 text-amber-300'
+                ? 'bg-[#00c4b4]/20 border-[#00c4b4]/70 text-[#5eead4]'
                 : 'bg-slate-950/85 border-emerald-500/30 text-emerald-400 hover:bg-slate-900'
             }`}
             title="Toggle 3D Drone Perspective vs 2D Orthophoto"
           >
-            <Plane className={`w-3.5 h-3.5 ${is3D ? 'rotate-45 text-amber-400' : ''}`} />
+            <Plane className={`w-3.5 h-3.5 ${is3D ? 'rotate-45 text-[#00c4b4]' : ''}`} />
             <span>{is3D ? '3D OBLIQUE (45°)' : '2D NADIR ORTHO'}</span>
           </button>
 
@@ -158,13 +158,13 @@ export function DroneHudOverlay({
 
         {/* Center: Selected Hazard Target Lock Box */}
         {selectedHazard && (
-          <div className="hidden md:flex flex-col items-center gap-1 p-2.5 rounded-xl bg-slate-950/90 backdrop-blur-md border-2 border-amber-500/80 text-[10px] text-amber-300 shadow-2xl animate-pulse">
+          <div className="hidden md:flex flex-col items-center gap-1 p-2.5 rounded-xl bg-slate-950/90 backdrop-blur-md border-2 border-[#00c4b4]/80 text-[10px] text-[#5eead4] shadow-2xl animate-pulse">
             <div className="flex items-center gap-1.5 font-black tracking-wider text-white">
-              <Crosshair className="w-3.5 h-3.5 text-amber-400" />
+              <Crosshair className="w-3.5 h-3.5 text-[#00c4b4]" />
               <span>[ TARGET ACQUIRED: {selectedHazard.id} ]</span>
             </div>
             <div className="flex items-center gap-3 text-slate-300">
-              <span>TYPE: <strong className="text-amber-400">{selectedHazard.type.replace(/_/g, ' ')}</strong></span>
+              <span>TYPE: <strong className="text-[#00c4b4]">{selectedHazard.type.replace(/_/g, ' ')}</strong></span>
               <span>SEV: <strong className="text-white">{selectedHazard.severity}</strong></span>
               <span>RISK: <strong className="text-red-400">{selectedHazard.risk_score}/100</strong></span>
               {selectedHazard.weather?.rainfall ? (

@@ -378,14 +378,14 @@ export default function ReportPage() {
             <>
               Your topographic contour survey and flood crest inundation layer have been georeferenced at{' '}
               <strong className="text-emerald-400">{contourLat.toFixed(4)}°N, {contourLng.toFixed(4)}°E</strong>{' '}
-              with a benchmark elevation of <strong className="text-amber-400">{calibratedBaseElevation.toFixed(1)} m MSL</strong>.
+              with a benchmark elevation of <strong className="text-[#00c4b4]">{calibratedBaseElevation.toFixed(1)} m MSL</strong>.
               The layer is now active in both the Apple 3D City Map and 2D GIS Live Map.
             </>
           ) : (
             <>
               Thank you for reporting this road condition. Your report has been tagged with GPS coordinates
               and an initial risk score of{' '}
-              <strong className="text-amber-400">{estimatedRisk.final_score}/100</strong>. It is now visible
+              <strong className="text-[#00c4b4]">{estimatedRisk.final_score}/100</strong>. It is now visible
               on the live map.
             </>
           )}
@@ -686,10 +686,10 @@ export default function ReportPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#00c4b4] flex-shrink-0" />
                 <div>
                   <span className="text-slate-400 text-[10px] block">DEM Resolution</span>
-                  <strong className="text-amber-300 font-mono font-bold">Copernicus GLO-30 (5m)</strong>
+                  <strong className="text-[#5eead4] font-mono font-bold">Copernicus GLO-30 (5m)</strong>
                 </div>
               </div>
             </div>
@@ -730,7 +730,7 @@ export default function ReportPage() {
                   onClick={() => setShowHypsometric(!showHypsometric)}
                   className={`px-2.5 py-1 rounded-lg border font-semibold transition ${
                     showHypsometric
-                      ? 'bg-amber-500/20 border-amber-500 text-amber-300'
+                      ? 'bg-[#00c4b4]/20 border-[#00c4b4] text-[#5eead4]'
                       : 'bg-slate-950 border-slate-800 text-slate-500'
                   }`}
                 >
@@ -813,7 +813,7 @@ export default function ReportPage() {
                   className="absolute inset-0 opacity-40 transition-opacity duration-300"
                   style={{
                     background:
-                      'radial-gradient(ellipse at 50% 60%, rgba(16, 185, 129, 0.4) 0%, rgba(245, 158, 11, 0.3) 50%, rgba(180, 83, 9, 0.4) 100%)',
+                      'radial-gradient(ellipse at 50% 60%, rgba(16, 185, 129, 0.4) 0%, rgba(0, 196, 180, 0.3) 50%, rgba(0, 130, 120, 0.4) 100%)',
                   }}
                 />
               )}
@@ -863,7 +863,7 @@ export default function ReportPage() {
                     <path
                       d="M -20,380 C 180,310 260,450 480,390 S 720,320 820,350"
                       fill="none"
-                      stroke="#f59e0b"
+                      stroke="#00c4b4"
                       strokeWidth={contourStrokeWidth + 0.8}
                     />
 
@@ -914,7 +914,7 @@ export default function ReportPage() {
                     <path
                       d="M -20,130 C 120,60 360,210 530,140 S 670,70 820,100"
                       fill="none"
-                      stroke="#f59e0b"
+                      stroke="#00c4b4"
                       strokeWidth={contourStrokeWidth + 0.8}
                     />
                   </g>
@@ -923,7 +923,7 @@ export default function ReportPage() {
                   {showLabels && (
                     <g font-family="monospace" font-size="11" font-weight="bold">
                       <rect x="235" y="380" width="46" height="16" rx="4" fill="#0f172a" opacity="0.9" />
-                      <text x="240" y="392" fill="#f59e0b">875m</text>
+                      <text x="240" y="392" fill="#00c4b4">875m</text>
 
                       <rect x="250" y="335" width="46" height="16" rx="4" fill="#022c22" opacity="0.85" />
                       <text x="255" y="347" fill="#34d399">880m</text>
@@ -935,7 +935,7 @@ export default function ReportPage() {
                       <text x="285" y="247" fill="#34d399">890m</text>
 
                       <rect x="295" y="140" width="46" height="16" rx="4" fill="#0f172a" opacity="0.9" />
-                      <text x="300" y="152" fill="#f59e0b">900m</text>
+                      <text x="300" y="152" fill="#00c4b4">900m</text>
                     </g>
                   )}
                 </svg>
@@ -993,7 +993,7 @@ export default function ReportPage() {
                   </span>
                   <div className="flex items-center gap-1">
                     <span className="text-slate-400">840m</span>
-                    <div className="w-36 h-2.5 rounded-sm bg-gradient-to-r from-emerald-600 via-amber-500 to-orange-700 border border-slate-700" />
+                    <div className="w-36 h-2.5 rounded-sm bg-gradient-to-r from-emerald-600 via-[#00c4b4] to-orange-700 border border-slate-700" />
                     <span className="text-slate-400">960m</span>
                   </div>
                 </div>
@@ -1125,7 +1125,7 @@ export default function ReportPage() {
                         </div>
                         <div>
                           <span className="text-slate-400 text-[11px]">Severity: </span>
-                          <strong className="text-amber-300">{aiResult.recommended_severity}</strong>
+                          <strong className="text-[#5eead4]">{aiResult.recommended_severity}</strong>
                         </div>
                         <p className="text-[10px] text-slate-400 italic mt-1">
                           &ldquo;{aiResult.detections[0]?.description}&rdquo;
@@ -1239,7 +1239,7 @@ export default function ReportPage() {
                 </div>
                 <h2 className="font-bold text-sm text-white">Hazard Details & Severity</h2>
               </div>
-              <div className="text-[11px] font-bold text-amber-400">
+              <div className="text-[11px] font-bold text-[#00c4b4]">
                 Est. Risk Score: {estimatedRisk.final_score}/100
               </div>
             </div>
@@ -1319,7 +1319,7 @@ export default function ReportPage() {
                           : lvl === 'HIGH'
                           ? 'bg-orange-500/20 border-orange-500 text-orange-300'
                           : lvl === 'MODERATE'
-                          ? 'bg-yellow-500/20 border-yellow-500 text-yellow-300'
+                          ? 'bg-[#00c4b4]/20 border-[#00c4b4] text-[#5eead4]'
                           : 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
                         : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
                     }`}

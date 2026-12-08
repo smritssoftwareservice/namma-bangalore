@@ -36,12 +36,12 @@ interface AdminChartsProps {
   };
 }
 
-const RISK_COLORS = ['#ef4444', '#f97316', '#eab308', '#10b981'];
+const RISK_COLORS = ['#ef4444', '#f97316', '#00c4b4', '#10b981'];
 
 export function AdminCharts({ analytics }: AdminChartsProps) {
   // 1. Hazard Type Data
   const typeData = [
-    { name: 'Potholes', count: analytics.potholes, fill: '#f59e0b' },
+    { name: 'Potholes', count: analytics.potholes, fill: '#00c4b4' },
     { name: 'Waterlogging', count: analytics.waterlogging, fill: '#06b6d4' },
     { name: 'Manholes', count: analytics.manholes, fill: '#ef4444' },
     { name: 'Drains', count: analytics.drains, fill: '#3b82f6' },
@@ -52,7 +52,7 @@ export function AdminCharts({ analytics }: AdminChartsProps) {
   const riskData = [
     { name: 'Critical (81-100)', value: analytics.critical, color: '#ef4444' },
     { name: 'High (61-80)', value: analytics.high, color: '#f97316' },
-    { name: 'Moderate (31-60)', value: analytics.moderate, color: '#eab308' },
+    { name: 'Moderate (31-60)', value: analytics.moderate, color: '#00c4b4' },
     { name: 'Low (0-30)', value: analytics.low, color: '#10b981' },
   ];
 
@@ -69,7 +69,7 @@ export function AdminCharts({ analytics }: AdminChartsProps) {
 
   // 4. Resolution status
   const resolutionData = [
-    { name: 'Pending Review', count: analytics.pending, fill: '#f59e0b' },
+    { name: 'Pending Review', count: analytics.pending, fill: '#00c4b4' },
     { name: 'In Progress / Assigned', count: analytics.inProgress, fill: '#38bdf8' },
     { name: 'Resolved & Verified', count: analytics.resolved, fill: '#10b981' },
   ];

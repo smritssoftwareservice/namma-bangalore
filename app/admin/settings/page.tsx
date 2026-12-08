@@ -196,7 +196,7 @@ export default function AdminSettingsPage() {
             <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800/80 space-y-2">
               <div className="flex justify-between font-semibold text-slate-300">
                 <span>Historical Recurrence Weight</span>
-                <span className="font-bold text-yellow-400">
+                <span className="font-bold text-[#00c4b4]">
                   {Math.round(weights.historicalReports * 100)}%
                 </span>
               </div>
@@ -209,7 +209,7 @@ export default function AdminSettingsPage() {
                 onChange={(e) =>
                   setWeights({ ...weights, historicalReports: parseFloat(e.target.value) })
                 }
-                className="w-full accent-yellow-500"
+                className="w-full accent-[#00c4b4]"
               />
               <span className="text-[10px] text-slate-500 block">
                 Repeat report history at the exact coordinate zone

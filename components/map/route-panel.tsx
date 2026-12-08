@@ -160,7 +160,7 @@ export function RoutePanel({
               <span className="font-bold text-white">{result.distance_km} km</span>
             </div>
             <div className="flex items-center gap-1.5 text-slate-300">
-              <Clock className="w-4 h-4 text-amber-400" />
+              <Clock className="w-4 h-4 text-[#00c4b4]" />
               <span className="font-bold text-white">~{result.duration_minutes} mins</span>
             </div>
             <div className="flex items-center gap-1.5 text-red-400 font-bold">
@@ -176,7 +176,7 @@ export function RoutePanel({
             <div className="grid grid-cols-2 gap-1.5 text-[11px]">
               <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950 border border-slate-800/80">
                 <span className="flex items-center gap-1 text-slate-300">
-                  <Hammer className="w-3.5 h-3.5 text-yellow-400" /> Potholes
+                  <Hammer className="w-3.5 h-3.5 text-[#00c4b4]" /> Potholes
                 </span>
                 <span className="font-bold text-white">{result.breakdown.potholes}</span>
               </div>
@@ -219,7 +219,7 @@ export function RoutePanel({
                   <div>
                     <div className="font-semibold text-slate-200 line-clamp-1">{h.title}</div>
                     <div className="text-[10px] text-slate-400 flex items-center gap-2 mt-0.5">
-                      <span className="text-amber-400 font-bold">{h.type.replace(/_/g, ' ')}</span>
+                      <span className="text-[#00c4b4] font-bold">{h.type.replace(/_/g, ' ')}</span>
                       <span>•</span>
                       <span>Risk: {h.risk_score}/100</span>
                     </div>
